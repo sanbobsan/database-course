@@ -17,8 +17,6 @@ BEGIN
         external_id BIGINT NOT NULL UNIQUE,
         code VARCHAR(16),
         name VARCHAR(255),
-        category_external_id BIGINT,
-        range_external_id BIGINT,
         date_add TIMESTAMP NOT NULL DEFAULT now()
     );
     ALTER SEQUENCE dwh.seq_dim_products OWNED BY dwh.dim_products.id;
@@ -34,7 +32,6 @@ BEGIN
         id BIGINT NOT NULL PRIMARY KEY DEFAULT nextval('dwh.seq_dim_categories'),
         external_id BIGINT NOT NULL UNIQUE,
         name VARCHAR(255),
-        parent_external_id BIGINT,
         date_add TIMESTAMP NOT NULL DEFAULT now()
     );
     ALTER SEQUENCE dwh.seq_dim_categories OWNED BY dwh.dim_categories.id;
@@ -50,7 +47,6 @@ BEGIN
         id BIGINT NOT NULL PRIMARY KEY DEFAULT nextval('dwh.seq_dim_vendors'),
         external_id BIGINT NOT NULL UNIQUE,
         name VARCHAR(100),
-        group_external_id BIGINT,
         date_add TIMESTAMP NOT NULL DEFAULT now()
     );
     ALTER SEQUENCE dwh.seq_dim_vendors OWNED BY dwh.dim_vendors.id;
@@ -159,7 +155,6 @@ BEGIN
         id BIGINT NOT NULL PRIMARY KEY DEFAULT nextval('dwh.seq_dim_reasons'),
         external_id BIGINT NOT NULL UNIQUE,
         name VARCHAR(255),
-        parent_external_id BIGINT,
         date_add TIMESTAMP NOT NULL DEFAULT now()
     );
     ALTER SEQUENCE dwh.seq_dim_reasons OWNED BY dwh.dim_reasons.id;
