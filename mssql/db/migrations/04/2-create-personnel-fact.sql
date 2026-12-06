@@ -17,6 +17,7 @@ begin
             personnel_id bigint not null,
             shifts_count integer not null default 0, -- количество смен
             hours_total  numeric(10, 2) not null default 0, -- суммарные часы
+            salary_total numeric(10, 2) not null default 0, -- зарплата
             date_add     timestamp not null default now()
         );
         alter sequence dwh.seq_fact_personnel owned by dwh.fact_personnel.id;
