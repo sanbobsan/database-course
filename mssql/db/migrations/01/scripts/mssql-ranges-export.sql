@@ -1,4 +1,8 @@
+-- Классная работа
+-- Перенос ТОЛЬКО используемых единиц измерения
+-- Есть DDL, но не попадает в основу бд
 
+-- ВЕРСИЯ БД: 01
 
 SELECT 'ALTER TABLE dwh.dim_ranges' + CHAR(13) + CHAR(10)
      + 'ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT FALSE;' 

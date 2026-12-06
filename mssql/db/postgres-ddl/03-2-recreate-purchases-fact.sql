@@ -1,0 +1,1 @@
+2-recreate-purchases-fact.sql

@@ -1,0 +1,1 @@
+create-purchases-fact.sql
